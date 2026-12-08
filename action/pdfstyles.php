@@ -19,7 +19,7 @@ class action_plugin_siteexport_pdfstyles extends DokuWiki_Action_Plugin {
      */
     public function register(Doku_Event_Handler $controller) {
         global $INPUT;
-        if ( !strrpos( $_SERVER['SCRIPT_FILENAME'], 'css.php', -7 ) ) { return; }
+        if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') !== 'css.php') { return; }
         if ( !$INPUT->has('pdfExport') ) { return true; }
 
         $controller->register_hook('CSS_STYLES_INCLUDED', 'BEFORE', $this, 'handle_css_styles');
