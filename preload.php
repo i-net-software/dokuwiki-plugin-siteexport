@@ -19,7 +19,6 @@ class preload_plugin_siteexport {
 
     public function __register_template() {
 
-        global $conf;
         $tempREQUEST = array();
 
         if (!empty($_REQUEST['q'])) {
@@ -55,23 +54,12 @@ class preload_plugin_siteexport {
         // Set hint for Dokuwiki_Started event
         if (!defined('SITEEXPORT_TPL'))        define('SITEEXPORT_TPL', $tempREQUEST['template']);
 
-        // define baseURL
-        // This should be DEPRECATED - as it is in init.php which suggest tpl_basedir and tpl_incdir
-        /* **************************************************************************************** */
-        if (!defined('DOKU_REL')) define('DOKU_REL', getBaseURL(false));
-        if (!defined('DOKU_URL')) define('DOKU_URL', getBaseURL(true));
-        if (!defined('DOKU_BASE')) {
-            if (isset($conf['canonical'])) {
-                define('DOKU_BASE', DOKU_URL);
-            } else {
-                define('DOKU_BASE', DOKU_REL);
-            }
+        if (!defined('DOKU_TPL')) {
+            $base = $tempREQUEST['base'] ?? '';
+            if (empty($base)) $base = defined('DOKU_BASE') ? DOKU_BASE : getBaseURL(false);
+            define('DOKU_TPL', $base . 'lib/tpl/' . $newTemplate . '/');
         }
-
-        // This should be DEPRECATED - as it is in init.php which suggest tpl_basedir and tpl_incdir
-        if (!defined('DOKU_TPL')) define('DOKU_TPL', (empty($tempREQUEST['base']) ? DOKU_BASE : $tempREQUEST['base']) . 'lib/tpl/' . $tempREQUEST['template'] . '/');
         if (!defined('DOKU_TPLINC')) define('DOKU_TPLINC', $tplDir);
-        /* **************************************************************************************** */
     }
 
     public function __temporary_disable_plugins() {
