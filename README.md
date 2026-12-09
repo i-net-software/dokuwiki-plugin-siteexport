@@ -127,12 +127,10 @@ Now: Hit start and your pages will be exported.
 ### Status
 Reflects what is currently going on and will display errors that occur during exporting or changing options.
 
-### Save as Cron Job
-If your configuration directory is writable - which it should after setup, you can save your current setup here.
-
-You can show what has been saved, view them, delete them and re-run them.
-
-If you have CLI access (terminal or whatever) and cron access to your server, you can add the <code>cron.php</code> file to schedule runs of your cron jobs.
+### Schedule an export with cron
+Choose your export options, then copy the `curl` or `wget` command from **Start Process** into a
+shell script. Set the output path for the ZIP file and adjust the authentication options for your
+wiki. Run the script once to check the download, then schedule it with cron.
 
 
 ## Table Of Contents definition
